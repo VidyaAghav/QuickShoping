@@ -1,0 +1,67 @@
+let allProducts=[];
+
+async function fetchProduct() {
+    let response = await fetch("https://dummyjson.com/products");
+    let data = await response.json();
+    allProducts= data.products;
+    
+displayProducts(allProducts);
+}
+
+function displayProducts(products){
+    const container = document.getElementById("root")
+    container.innerHTML="";
+    
+    console.log(products);
+    products.forEach((ele) => {
+        container.innerHTML += `
+    <div class="card">
+
+    <div class="img_Container">
+    <img src ="${ele.thumbnail}" />
+    </div>
+
+
+    <div class="main_container">
+    <h3>${ele.title.slice(0,20).concat("...") }</h3>
+    <p><span>Brand:</span> ${ele.brand}</p>
+    <p><span>Price:</span> ${(ele.price * 96.54).toFixed()} INR</p>
+    <p><span>rating:</span> ${"*".repeat(ele.rating.toFixed())}</p>
+    <div class="viewContainer"><a href="./viewMore.html" onclick="getProduct(${ele.id})" >View More...</a></div>
+    </div>
+    </div>
+
+        `
+    });
+
+}
+fetchProduct();
+
+
+let sea = document.querySelector('[name="searchProduct"]');
+
+sea.addEventListener("input" , (eve)=>{
+    let value = eve.target.value.toLowerCase();
+    let filterPorduct = allProducts.filter((pro)=>
+        pro.title.toLowerCase().includes(value),
+
+    );
+    displayProducts(filterPorduct);
+});
+
+
+
+let pop=document.getElementById("popUp")
+let btn= document.getElementById("btn")
+btn.addEventListener("click", ()=>{
+    pop.remove()
+
+})
+
+
+
+function getProduct(id){
+    localStorage.setItem("id" , id);
+
+
+}
